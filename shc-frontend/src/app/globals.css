@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 224 71.4% 4.1%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 224 71.4% 4.1%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71.4% 4.1%;
+
+    --primary: 220.9 39.3% 11%;
+    --primary-foreground: 210 20% 98%;
+
+    --secondary: 220 14.3% 95.9%;
+    --secondary-foreground: 220.9 39.3% 11%;
+
+    --muted: 220 14.3% 95.9%;
+    --muted-foreground: 220 8.9% 46.1%;
+
+    --accent: 220 14.3% 95.9%;
+    --accent-foreground: 220.9 39.3% 11%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 224 71.4% 4.1%;
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 224 71.4% 4.1%;
+    --foreground: 210 20% 98%;
+
+    --card: 224 71.4% 4.1%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 224 71.4% 4.1%;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 210 20% 98%;
+    --primary-foreground: 220.9 39.3% 11%;
+
+    --secondary: 215 27.9% 16.9%;
+    --secondary-foreground: 210 20% 98%;
+
+    --muted: 215 27.9% 16.9%;
+    --muted-foreground: 217.9 10.6% 64.9%;
+
+    --accent: 215 27.9% 16.9%;
+    --accent-foreground: 210 20% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 215 27.9% 16.9%;
+    --input: 215 27.9% 16.9%;
+    --ring: 216 12.2% 83.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image:
+      radial-gradient(circle at 10% 10%, rgba(14, 165, 233, 0.08), transparent 28%),
+      radial-gradient(circle at 90% 20%, rgba(2, 132, 199, 0.06), transparent 32%),
+      linear-gradient(180deg, #f8fbff 0%, #f5f7fb 100%);
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .shc-private-shell {
+    background:
+      radial-gradient(circle at top left, rgba(34, 211, 238, 0.18), transparent 24%),
+      radial-gradient(circle at 85% 10%, rgba(59, 130, 246, 0.18), transparent 22%),
+      radial-gradient(circle at 50% 120%, rgba(168, 85, 247, 0.16), transparent 30%),
+      linear-gradient(180deg, #050816 0%, #070d1d 52%, #020611 100%);
+  }
+
+  .shc-private-grid {
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 92%);
+  }
+
+  .shc-glass-panel {
+    @apply border border-white/10 bg-white/[0.04] backdrop-blur-2xl;
+    box-shadow:
+      0 30px 80px -48px rgba(14, 165, 233, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .shc-glass-panel-strong {
+    @apply border border-white/10 bg-[#081121]/80 backdrop-blur-2xl;
+    box-shadow:
+      0 40px 120px -60px rgba(56, 189, 248, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .shc-hover-glow {
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease,
+      border-color 180ms ease,
+      background-color 180ms ease;
+  }
+
+  .shc-hover-glow:hover {
+    border-color: rgba(103, 232, 249, 0.24);
+    box-shadow:
+      0 24px 60px -34px rgba(56, 189, 248, 0.48),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .shc-scrollbar::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  .shc-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.22);
+    border-radius: 9999px;
+  }
+}
+
+::selection {
+  background: rgba(14, 165, 233, 0.24);
+}
+
+code {
+  counter-reset: step;
+  counter-increment: step calc(var(--start, 1) - 1);
+}
+
+code .line::before {
+  content: counter(step);
+  counter-increment: step;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  margin-right: 1rem;
+  display: inline-block;
+  text-align: right;
+  width: var(--line-number-width);
+  color: rgba(115, 138, 148, 0.4);
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  @apply bg-slate-900;
+}
+
+.shiki {
+  @apply rounded-lg overflow-scroll;
+}
